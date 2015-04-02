@@ -107,6 +107,7 @@ int main(void) {
   *ptr; 
   // conteúdo da variável referenciada pelo array, no caso, 1
   /* *(ptr + i) => o conteúdo do i-ésimo elemento do array (os parênteses são necessários devido à precedência dos operadores) */
+
   return 0;
 }
 ```
