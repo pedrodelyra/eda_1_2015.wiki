@@ -78,7 +78,37 @@ int main(void) {
 ```
 
 ### Aritmética de Ponteiros
-É possível aplicar um conjunto reduzido das operações aritméticas sobre ponteiros, cada uma tendo um significado. Lembre-se, um ponteiro é uma variável como qualquer outra (ou pelo menos quase).
+É possível aplicar um conjunto reduzido das operações aritméticas sobre ponteiros, cada uma tendo um significado. Lembre-se, um ponteiro é uma variável como qualquer outra (ou pelo menos quase), ao somarmos valores à ponteiros nós obtemos deslocamentos na memória.
+O deslocamento obtido através da aritmética de ponteiros depende do tipo de dado da variável referenciada pelo ponteiro. Quando o ponteiro é incrementado, o resultado obtido é o endereço armazenado pelo ponteiro somado à quantidade de bytes ocupada pela variável referenciada por ele.
+Exemplo:
+
+```C
+int main(void) {
+  int num;
+  int* ptrInt = &num;
+  /* suponha que o endereço de memória da variável 
+  num é 0 (e cada endereço identifica 1 byte na memória) */
+  ptr + 1; // resulta no endereço 4 (supondo que um int ocupe 4 bytes)
+  ptr + 2; // resulta no endereço 8
+  return 0;
+}
+```
+Exemplo de um ponteiro que referencia um array:
+```C
+int main(void) {
+  int array[] = {1, 2, 3, 4, 5};
+  int *ptr = array;
+  ptr;
+  // endereço de memória do primeiro elemento do array
+  ptr + 1;
+  // endereço de memória do segundo elemento
+  // ptr + i => retorna endereço do i-ésimo elemento do array
+  *ptr; 
+  // conteúdo da variável referenciada pelo array, no caso, 1
+  /* *(ptr + i) => o conteúdo do i-ésimo elemento do array (os parênteses são necessários devido à precedência dos operadores) */
+  return 0;
+}
+```
 
 
 
