@@ -22,6 +22,8 @@ A pergunta a se fazer é: "Como construir um recurso no código fonte que me per
 * Um sistema de diretórios
 * Um buffer de mensagens
 
+Neste documento, pretendo demonstrar como realizar a criação, a inserção e remoção de elementos e a leitura de estruturas de dados.
+
 ## 2. Ponteiros
 Antes de falar sobre ponteiros, gostaria de fornecer uma visão geral da memória de um computador, no caso, especialmente a memória RAM. A memória RAM se encarrega de armazenar os programas em execução em um sistema e pode ser interpretada como um imenso array de bytes. 
 Qualquer segmento de memória possui **três** propriedades:
@@ -112,7 +114,19 @@ int main(void) {
 }
 ```
 
-
+### Alocação dinâmica de memória
+Muitas vezes os ponteiros são utilizados em conjunto à funções de alocação dinâmica de memória. Existem funções (fornecidas pela API do C) que solicitam ao sistema operacional a alocação de uma certa quantidade de memória. Citarei aqui apenas a _malloc()_ por ser suficiente para o entendimento do tema.
+A função _malloc()_ é muito simples, ela define um parâmetro do tipo _size\_t_ que recebe a quantidade de memória a ser alocada em bytes e retorna o endereço da memória recém alocada. Como a memória alocada é do tipo **void\***, ela pode ser atribuída à qualquer tipo de ponteiro (por ser um endereço genérico).
+Quando a memória alocada não for mais utilizada, é necessário que ela seja liberada com a função _free()_.
+Exemplo:
+```C
+int main(void) {
+  int* ptr = malloc(sizeof(int));
+  free(ptr);
+  return 0;
+}
+```
+obs: Em muitos códigos você pode encontrar o operador cast antes da função malloc. Esse cast não é necessário dependendo da implementação do seu compilador (se ele atribui um endereço genérico à qualquer ponteiro). Como utilizo o **gcc**, eu particularmente não uso e nem recomendo (já que os principais compiladores de C suportam essa atribuição).
 
 
 
