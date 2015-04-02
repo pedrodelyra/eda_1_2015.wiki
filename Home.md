@@ -36,6 +36,10 @@ O sistema operacional é o software responsável por gerenciar os recursos do co
 O S.O. por sua vez inicia um processo na memória referente ao programa em execução. Portanto, um processo pode ser entendido como um programa em execução, iniciado e gerenciado pelo sistema operacional.
 
 ### 2.3 O que é um processo?
-Como foi dito, um processo pode ser entendido como um programa em execução que foi carregado na memória pelo sistema operacional, onde este por sua vez realiza o gerenciamento do processo. Agora, vamos tentar entender o que é um processo na memória:
+Como foi dito, um processo pode ser entendido como um programa em execução que foi carregado na memória pelo sistema operacional, onde este por sua vez realiza o gerenciamento do processo. Agora, vamos tentar entender a disposição de um processo na memória:
+
+Um processo é dividido em quatro regiões de memória, a stack, a heap, a área de constantes e a área de texto (aqui, focarei na stack e na heap particularmente).
+
+![Segmentos de memória de um processo](http://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/images/Chapter3/3_01_Process_Memory.jpg)
 
 
