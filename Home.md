@@ -3,7 +3,7 @@ Esta wiki tem como objetivo auxiliar qualquer pessoa que esteja estudando estrut
 
 ## Tópicos
 1. O que são estruturas de dados
-2. Introdução à processos
+2. Ponteiros
 3. Array e structs
 4. Listas Encadeadas
 5. Pilhas e Filas
@@ -22,53 +22,24 @@ A pergunta a se fazer é: "Como construir um recurso no código fonte que me per
 * Um sistema de diretórios
 * Um buffer de mensagens
 
-## 2. Introdução à processos
-Apesar de não ser estritamente necessário esse tópico para o entendimento em alto nível de estruturas de dados, **sugiro** ao leitor que me dê uma chance de mostrar que a compreensão do funcionamento de um programa em execução o ajudará a entender alguns aspectos importantes das estruturas de dados. O leitor com menos paciência pode pular este tópico sem maiores problemas.
+## 2. Ponteiros
+Antes de falar sobre ponteiros, gostaria de fornecer uma visão geral da memória de um computador, no caso, especialmente a memória RAM. A memória RAM se encarrega de armazenar os programas em execução em um sistema e pode ser interpretada como um imenso array de bytes. 
+Qualquer segmento de memória possui **três** propriedades:
 
-### 2.1 O que é um computador?
-Um computador consiste, basicamente, em um sistema interconectado de processadores, memória e dispositivos de entrada e saída. 
-* O processador é responsável por buscar, decodificar e executar as instruções dos programas em execução. O conjunto de instruções que o processador é capaz de identificar e executar define a arquitetura particular daquela máquina (intel x86, pentium 4, i7, amd64, etc...).
-* A memória do computador é dividida em uma estrutura hierárquica, formada (basicamente) pelo disco rígido, pela memória RAM e pelos registradores. O disco rígido é a memória utilizada para armazenamento permanente de dados (é onde seus programas, imagens, áudios são armazenados), a memória RAM é responsável por armazenar os dados referentes aos programas em execução na máquina e os registradores são memória de alta velocidade utilizadas internamente pela CPU.
-* Os dispositivos de entrada e saída são responsáveis por viabilizar a interação entre o usuário e a máquina.
+* Um **endereço** para identificar aquele segmento dentro de toda a memória.
+* Um conteúdo que é de fato o conjunto de bytes armazenados por ele.
+* Um tamanho que define a quantidade de bytes ocupadas por aquele segmento.
+![Memory segment](http://www.learncpp.com/images/CppTutorial/Section2/MemoryAddresses.png)
 
-### 2.2 O que é um sistema operacional?
-O sistema operacional é o software responsável por gerenciar os recursos do computador (gerenciar a memória, os processos correntes, os dispositivos de entrada e saída) e realizar a interface entre hardware e software. Quando você dá um comando (dois cliques, por exemplo) para executar um programa, você está solicitando ao sistema operacional que um programa (o código executável armazenado no disco rígido) seja executado.
-O S.O. por sua vez inicia um processo na memória referente ao programa em execução. Portanto, um processo pode ser entendido como um programa em execução, iniciado e gerenciado pelo sistema operacional.
-
-### 2.3 O que é um processo?
-Como foi dito, um processo pode ser entendido como um programa em execução que foi carregado na memória pelo sistema operacional, onde este por sua vez realiza o gerenciamento do processo. Agora, vamos tentar entender a disposição de um processo na memória:
-
-Um processo é dividido em quatro regiões de memória, a stack, a heap, a área de constantes e a área de texto (aqui, focarei na stack e na heap particularmente).
-
-![Segmentos de memória de um processo](http://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/images/Chapter3/3_01_Process_Memory.jpg)
-
-#### 2.3.1 Stack
-A stack é a região da memória de um processo que armazena a pilha de variáveis locais das rotinas ativas no processo em um determinado instante. É nesta região que os parâmetros (que são variáveis locais) e as variáveis locais de uma função são armazenados. Apenas uma rotina se encontra em execução em um dado instante de tempo, a rotina no topo da pilha. Existem registradores que armazenam a base e o topo da pilha de variáveis locais da rotina em execução e são eles a existência do escopo das variáveis, estes registradores agem como "ponteiros" e neles estão contidos os endereços da base e o topo da pilha de variáveis locais da rotina atual. 
-Vamos supor que o seguinte código esteja sendo executado (no caso, o código binário correspondente):
-
+Uma variável em um programa é basicamente um recurso usado para armazenar dados e se referir à uma localização de memória. Quando declaramos variáveis ao longo do nosso programa, necessitamos especificar seu tipo de dado. Para o compilador, um tipo de dado possui duas funções: definir a quantidade de bytes ocupadas por aquela variável na memória e indicar o significado do valor armazenado por ela. Para nos referirmos ao conteúdo de uma variável, isto é, os bytes contidos naquele segmento de memória (conforme a figura), apenas utilizamos seu nome ao longo do código fonte. Quando desejamos nos referir ao endereço de uma variável na memória, utilizamos o operador '&' fornecido pela linguagem C.
+Exemplo:
 ```C
-#include <stdio.h>
-
-int function(int first_parameter, int second_parameter) {
-    int local_variable;
-    local_variable = first_parameter + second_parameter;
-    return local_variable;
-}
-
-int main(void) {
-    int first_variable = 3;
-    int second_variable = 4;
-    int result = function(first_variable, second_variable);
-    return 0;
-}
+int var = 3;
+int n = var; // nos referimos ao conteúdo da variável var
+scanf("%d", &var); // nos referimos ao endereço da variável var
 ```
 
-Em primeiro lugar, a main iniciará sua execução, ou seja, a variável 'first_variable' será alocada na stack e o valor 3 será atribuído à ela.
-A variável 'second_variable' passará pelo mesmo procedimento.
-Neste ponto, estamos na pilha de variáveis locais da main e os registradores delimitam o escopo da main. Quando a função 'function' é chamada, a execução da main é suspensa e os registradores são atualizados para delimitar um novo escopo, o escopo da função 'function'. Agora, a função 'function' possui sua própria pilha de variáveis locais, seus parâmetros são alocados e recebem os valores das variáveis enviadas como argumento (first_variable e second_variable). A função declara uma nova variável local, realiza a soma dos parâmetros e atribui o resultado à variável 'local_variable'.
-A função 'function' retorna o valor armazenado na variável 'local_variable': os registradores voltam a armazenar os endereços de memória que delimitam o escopo da main e o resultado do retorno é empilhado no topo do escopo da main, o controle de execução é retornado à main e o resultado retornado é atribuído à variável 'result'. A main encerra sua execução após retornar 0.
-Preste atenção no processo de chamadas de funções e no conceito de variáveis locais, isso será muito importante para entender alguns conceitos fundamentais da matéria. Após ter entendido o funcionamento da stack e da pilha de chamadas, o entendimento do próximo tópico se tornará extremamente fácil.
+Resumindo, as variáveis representam segmentos de memória e possuem três propriedades: um **endereço**, um **conteúdo** e um tamanho. O compilador se encarrega de definir o tamanho das variáveis de acordo com seu tipo de dado e podemos nos referir ora ao conteúdo daquele segmento utilizando o identificador da variável e ora ao seu endereço de memória através do uso do operador de endereçamento '&'.
 
-* Recursividade
-A recursividade é um mecanismo onde uma rotina chama à si mesma no interior do seu código. Mas como isso funciona na prática? To be continued...
+
 
