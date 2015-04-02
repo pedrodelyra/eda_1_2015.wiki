@@ -116,7 +116,7 @@ int main(void) {
 
 ### Alocação dinâmica de memória
 Muitas vezes os ponteiros são utilizados em conjunto à funções de alocação dinâmica de memória. Existem funções (fornecidas pela API do C) que solicitam ao sistema operacional a alocação de uma certa quantidade de memória. Citarei aqui apenas a _malloc()_ por ser suficiente para o entendimento do tema.
-A função _malloc()_ é muito simples, ela define um parâmetro do tipo _size\_t_ que recebe a quantidade de memória a ser alocada em bytes e retorna o endereço da memória recém alocada. Como a memória alocada é do tipo **void\***, ela pode ser atribuída à qualquer tipo de ponteiro (por ser um endereço genérico).
+A função _malloc()_ é muito simples, ela define um parâmetro do tipo _size\_t_ que recebe a quantidade de memória a ser alocada em bytes e retorna o endereço da memória recém alocada. Como a memória alocada é do tipo **void \***, ela pode ser atribuída à qualquer tipo de ponteiro (por ser um endereço genérico).
 Quando a memória alocada não for mais utilizada, é necessário que ela seja liberada com a função _free()_.
 Exemplo:
 ```C
