@@ -80,6 +80,7 @@ int main(void) {
 ### Aritmética de Ponteiros
 É possível aplicar um conjunto reduzido das operações aritméticas sobre ponteiros, cada uma tendo um significado. Lembre-se, um ponteiro é uma variável como qualquer outra (ou pelo menos quase), ao somarmos valores à ponteiros nós obtemos deslocamentos na memória.
 O deslocamento obtido através da aritmética de ponteiros depende do tipo de dado da variável referenciada pelo ponteiro. Quando o ponteiro é incrementado, o resultado obtido é o endereço armazenado pelo ponteiro somado à quantidade de bytes ocupada pela variável referenciada por ele.
+
 Exemplo:
 
 ```C
@@ -109,6 +110,7 @@ int main(void) {
   return 0;
 }
 ```
+
 
 
 
