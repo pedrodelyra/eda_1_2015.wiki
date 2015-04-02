@@ -39,7 +39,26 @@ int n = var; // nos referimos ao conteúdo da variável var
 scanf("%d", &var); // nos referimos ao endereço da variável var
 ```
 
-Resumindo, as variáveis representam segmentos de memória e possuem três propriedades: um **endereço**, um **conteúdo** e um tamanho. O compilador se encarrega de definir o tamanho das variáveis de acordo com seu tipo de dado e podemos nos referir ora ao conteúdo daquele segmento utilizando o identificador da variável e ora ao seu endereço de memória através do uso do operador de endereçamento '&'.
+Resumindo, as variáveis representam segmentos de memória e possuem três propriedades: um **endereço**, um **conteúdo** e um **tamanho**. O compilador se encarrega de definir o tamanho das variáveis de acordo com seu tipo de dado e podemos nos referir ora ao conteúdo daquele segmento utilizando o identificador da variável e ora ao seu endereço de memória através do uso do operador de endereçamento '&'.
+
+Tendo entendido bem isso, podemos estudar os ponteiros, talvez o recurso mais poderoso e mais controverso da linguagem C.
+
+Os ponteiros são variáveis que armazenam um endereço de memória. A variável localizada no endereço de memória armazenado pelo ponteiro é dita ser referenciada por ele (dizemos também que um ponteiro **referencia** ou **aponta** para uma variável quando armazena seu endereço). Sua declaração é simples, basta utilizar o operador '*' para especificar que uma variável é um ponteiro para algum tipo de dado.
+
+```C
+int *pointer;
+```
+Qual a necessidade de especificar o tipo de dado que o ponteiro aponta? Como foi dito anteriormente, o compilador determina à quantidade de memória alocada para uma variável baseando-se no seu tipo. Como o ponteiro lida diretamente com endereços de memória, é necessário que ele saiba o tamanho da variável referenciada para que seja possível acessá-la de maneira correta. Entenderemos melhor isso mais pra frente.
+Um ponteiro é uma variável como qualquer outra, ocupa um segmento de memória, armazena um conjunto de bytes e possui um endereço. Quando aplicamos o operador '&' sobre um ponteiro, seu endereço na memória é obtido e quando utilizamos seu identificador nos referimos ao valor armazenado por ele (no caso, um endereço da memória). A novidade é que ao aplicarmos o operador '*' (chamado operador de **dereferência** ou **referência indireta**) sobre um ponteiro, nós nos referimos ao **conteúdo** da variável referenciada pelo ponteiro. 
+Exemplo:
+
+```C
+int var = 3;
+int* pointer = &var;
+&pointer; // => O endereço da variável pointer (que por acaso é um ponteiro).
+pointer; // => O endereço da variável apontada pelo ponteiro (no caso, var).
+*pointer; // => O conteúdo da variável apontada pelo ponteiro (no caso, 3).
+```
 
 
 
