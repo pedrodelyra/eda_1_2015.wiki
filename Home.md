@@ -43,7 +43,7 @@ Resumindo, as variáveis representam segmentos de memória e possuem três propr
 
 Tendo entendido bem isso, podemos estudar os ponteiros, talvez o recurso mais poderoso e mais controverso da linguagem C.
 
-Os ponteiros são variáveis que armazenam um endereço de memória. A variável localizada no endereço de memória armazenado pelo ponteiro é dita ser referenciada por ele (dizemos também que um ponteiro **referencia** ou **aponta** para uma variável quando armazena seu endereço). Sua declaração é simples, basta utilizar o operador '*' para especificar que uma variável é um ponteiro para algum tipo de dado.
+Os ponteiros são variáveis que armazenam um endereço de memória. A variável localizada no endereço de memória armazenado pelo ponteiro é dita ser referenciada por ele (dizemos também que um ponteiro **referencia** ou **aponta** para uma variável quando armazena seu endereço). Sua declaração é simples, basta utilizar o operador '\*' para especificar que uma variável é um ponteiro para algum tipo de dado.
 
 ```C
 int *pointer;
