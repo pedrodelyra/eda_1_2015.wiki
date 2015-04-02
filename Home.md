@@ -43,25 +43,32 @@ Um processo é dividido em quatro regiões de memória, a stack, a heap, a área
 ![Segmentos de memória de um processo](http://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/images/Chapter3/3_01_Process_Memory.jpg)
 
 #### 2.3.1 Stack
-A stack é a região da memória de um processo que armazena a pilha de variáveis locais das rotinas ativas no processo em um determinado instante. É nesta região que os parâmetros (que são variáveis locais) e as variáveis locais de uma função são armazenados. Apenas uma rotina se encontra em execução em um dado instante de tempo, a rotina no topo da pilha. Existem registradores que armazenam a base e o topo da pilha de variáveis locais da rotina em execução, sendo graças à eles a existência do escopo das variáveis, estes registradores agem como "ponteiros" e neles estão contidos os endereços da base e o topo da pilha de variáveis locais, eu os chamarei de 'BASE' e 'TOPO'. 
-Para exemplificar o funcionamento, eu vou demonstrar diversos estados da stack ao longo da execução de um programa exemplo.
+A stack é a região da memória de um processo que armazena a pilha de variáveis locais das rotinas ativas no processo em um determinado instante. É nesta região que os parâmetros (que são variáveis locais) e as variáveis locais de uma função são armazenados. Apenas uma rotina se encontra em execução em um dado instante de tempo, a rotina no topo da pilha. Existem registradores que armazenam a base e o topo da pilha de variáveis locais da rotina em execução e são eles a existência do escopo das variáveis, estes registradores agem como "ponteiros" e neles estão contidos os endereços da base e o topo da pilha de variáveis locais da rotina atual. 
 Vamos supor que o seguinte código esteja sendo executado (no caso, o código binário correspondente):
+
 ```C
 #include <stdio.h>
 
-void function(int first_parameter, int second_parameter) {
+int function(int first_parameter, int second_parameter) {
     int local_variable;
     local_variable = first_parameter + second_parameter;
-    printf("%d\n", local_variable);
+    return local_variable;
 }
 
 int main(void) {
     int first_variable = 3;
     int second_variable = 4;
-    function(first_variable, second_variable);
+    int result = function(first_variable, second_variable);
     return 0;
 }
 ```
 
 Em primeiro lugar, a main iniciará sua execução, ou seja, a variável 'first_variable' será alocada na stack e o valor 3 será atribuído à ela.
+A variável 'second_variable' passará pelo mesmo procedimento.
+Neste ponto, estamos na pilha de variáveis locais da main e os registradores delimitam o escopo da main. Quando a função 'function' é chamada, a execução da main é suspensa e os registradores são atualizados para delimitar um novo escopo, o escopo da função 'function'. Agora, a função 'function' possui sua própria pilha de variáveis locais, seus parâmetros são alocados e recebem os valores das variáveis enviadas como argumento (first_variable e second_variable). A função declara uma nova variável local, realiza a soma dos parâmetros e atribui o resultado à variável 'local_variable'.
+A função 'function' retorna o valor armazenado na variável 'local_variable': os registradores voltam a armazenar os endereços de memória que delimitam o escopo da main e o resultado do retorno é empilhado no topo do escopo da main, o controle de execução é retornado à main e o resultado retornado é atribuído à variável 'result'. A main encerra sua execução após retornar 0.
+Preste atenção no processo de chamadas de funções e no conceito de variáveis locais, isso será muito importante para entender alguns conceitos fundamentais da matéria. Após ter entendido o funcionamento da stack e da pilha de chamadas, o entendimento do próximo tópico se tornará extremamente fácil.
+
+* Recursividade
+A recursividade é um mecanismo onde uma rotina chama à si mesma no interior do seu código. Mas como isso funciona na prática? To be continued...
 
