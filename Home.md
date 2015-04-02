@@ -60,5 +60,26 @@ pointer; // => O endereço da variável apontada pelo ponteiro (no caso, var).
 *pointer; // => O conteúdo da variável apontada pelo ponteiro (no caso, 3).
 ```
 
+É possível manipular uma variável indiretamente através do uso de ponteiros que a referenciem, ou seja, armazenem seu endereço de memória. Qualquer operação realizada sobre uma variável diretamente através do uso de seu identificador surtirá os mesmos efeitos que a manipulação indireta através de um ponteiro que a referencie. Ao aplicar-se o operador de dereferência sobre um ponteiro, é como se o ponteiro se transformasse na própria variável a qual ele referencia, um dos motivos que tornam os ponteiros um dos recursos mais poderosos da linguagem C.
+
+```C
+int main(void) {
+  int num = 10, var = 5;
+  int *ptr = &num; 
+  // o endereço da variável num é atribuído ao ponteiro ptr
+  *ptr = var; 
+  /* o valor de var é escrito no conteúdo da variável referenciada 
+  pelo ponteiro (num = 5 agora) */
+  var = *ptr * 3; 
+  /* var recebe o valor do conteúdo da variável referenciada pelo ponteiro
+  multiplicada por 3 (var = 30 agora) */
+  return 0;
+}
+```
+
+### Aritmética de Ponteiros
+É possível aplicar um conjunto reduzido das operações aritméticas sobre ponteiros, cada uma tendo um significado. Lembre-se, um ponteiro é uma variável como qualquer outra (ou pelo menos quase).
+
+
 
 
