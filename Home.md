@@ -27,8 +27,8 @@ Antes de falar sobre ponteiros, gostaria de fornecer uma visão geral da memóri
 Qualquer segmento de memória possui **três** propriedades:
 
 * Um **endereço** para identificar aquele segmento dentro de toda a memória.
-* Um conteúdo que é de fato o conjunto de bytes armazenados por ele.
-* Um tamanho que define a quantidade de bytes ocupadas por aquele segmento.
+* Um **conteúdo** que é de fato o conjunto de bytes armazenados por ele.
+* Um **tamanho** que define a quantidade de bytes ocupadas por aquele segmento.
 ![Memory segment](http://www.learncpp.com/images/CppTutorial/Section2/MemoryAddresses.png)
 
 Uma variável em um programa é basicamente um recurso usado para armazenar dados e se referir à uma localização de memória. Quando declaramos variáveis ao longo do nosso programa, necessitamos especificar seu tipo de dado. Para o compilador, um tipo de dado possui duas funções: definir a quantidade de bytes ocupadas por aquela variável na memória e indicar o significado do valor armazenado por ela. Para nos referirmos ao conteúdo de uma variável, isto é, os bytes contidos naquele segmento de memória (conforme a figura), apenas utilizamos seu nome ao longo do código fonte. Quando desejamos nos referir ao endereço de uma variável na memória, utilizamos o operador '&' fornecido pela linguagem C.
