@@ -94,7 +94,7 @@ int main(void) {
   return 0;
 }
 ```
-Exemplo de um ponteiro que referencia um array:
+Exemplo de um ponteiro que referencia o primeiro elemento de um array:
 ```C
 int main(void) {
   int array[] = {1, 2, 3, 4, 5};
