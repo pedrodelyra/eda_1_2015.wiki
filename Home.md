@@ -49,7 +49,7 @@ Os ponteiros são variáveis que armazenam um endereço de memória. A variável
 int *pointer;
 ```
 Qual a necessidade de especificar o tipo de dado que o ponteiro aponta? Como foi dito anteriormente, o compilador determina à quantidade de memória alocada para uma variável baseando-se no seu tipo. Como o ponteiro lida diretamente com endereços de memória, é necessário que ele saiba o tamanho da variável referenciada para que seja possível acessá-la de maneira correta. Entenderemos melhor isso mais pra frente.
-Um ponteiro é uma variável como qualquer outra, ocupa um segmento de memória, armazena um conjunto de bytes e possui um endereço. Quando aplicamos o operador '&' sobre um ponteiro, seu endereço na memória é obtido e quando utilizamos seu identificador nos referimos ao valor armazenado por ele (no caso, um endereço da memória). A novidade é que ao aplicarmos o operador '*' (chamado operador de **dereferência** ou **referência indireta**) sobre um ponteiro, nós nos referimos ao **conteúdo** da variável referenciada pelo ponteiro. 
+Um ponteiro é uma variável como qualquer outra, ocupa um segmento de memória, armazena um conjunto de bytes e possui um endereço. Quando aplicamos o operador '&' sobre um ponteiro, seu endereço na memória é obtido e quando utilizamos seu identificador nos referimos ao valor armazenado por ele (no caso, um endereço da memória). A novidade é que ao aplicarmos o operador '\*' (chamado operador de **dereferência** ou **referência indireta**) sobre um ponteiro, nós nos referimos ao **conteúdo** da variável referenciada pelo ponteiro. 
 Exemplo:
 
 ```C
