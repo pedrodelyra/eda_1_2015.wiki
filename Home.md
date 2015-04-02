@@ -46,6 +46,8 @@ Um processo é dividido em quatro regiões de memória, a stack, a heap, a área
 A stack é a região da memória de um processo que armazena a pilha de variáveis locais das rotinas ativas no processo em um determinado instante. É nesta região que os parâmetros (que são variáveis locais) e as variáveis locais de uma função são armazenados. Para exemplificar seu funcionamento, eu vou demonstrar diversos estados da stack ao longo da execução de um programa exemplo.
 Vamos supor que o seguinte código esteja sendo executado na memória (no caso, o código binário correspondente):
 ```C
+#include <stdio.h>
+
 void function(int first_parameter, int second_parameter) {
     int local_variable;
     local_variable = first_parameter + second_parameter;
