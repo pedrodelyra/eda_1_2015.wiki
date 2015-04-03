@@ -108,7 +108,8 @@ int main(void) {
   // ptr + i => retorna endereço do i-ésimo elemento do array
   *ptr; 
   // conteúdo da variável referenciada pelo array, no caso, 1
-  /* *(ptr + i) => o conteúdo do i-ésimo elemento do array (os parênteses são necessários devido à precedência dos operadores) */
+  /* *(ptr + i) => o conteúdo do i-ésimo elemento do array 
+(os parênteses são necessários devido à precedência dos operadores) */
 
   return 0;
 }
@@ -173,10 +174,12 @@ Por que este código resolve o problema? Os parâmetros da função _swap()_ ain
 A palavra chava **const** que a linguagem C oferece nos permite especificar que uma variável armazena um valor constante (uma **variável constante**?! Tá de zoas?), isto é, uma vez atribuído um valor à ela **durante sua declaração**, ela nunca mais possuirá outro valor além daquele ao longo de toda a execução do programa. Uma tentativa de alterar o valor de uma constante é um erro de compilação.
 Exemplo:
 ```C
-const int x = 3; // a variável x armazenará o valor 3 durante toda a execução do programa
+const int x = 3; 
+// a variável x armazenará o valor 3 durante toda a execução do programa
 
 const int y;
-y = 10; // erro de compilação, tentativa de alterar o valor de uma constante
+y = 10; 
+// erro de compilação, tentativa de alterar o valor de uma constante
 ```
 
 Isto também pode ser aplicado à ponteiros:
