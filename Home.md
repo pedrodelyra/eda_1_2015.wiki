@@ -129,8 +129,9 @@ int main(void) {
 obs: Em muitos códigos você pode encontrar o operador cast antes da função malloc. Esse cast não é necessário dependendo da implementação do seu compilador (se ele atribui um endereço genérico à qualquer ponteiro). Como utilizo o **gcc**, eu particularmente não uso e nem recomendo (já que os principais compiladores de C suportam essa atribuição).
 
 ### Ponteiros como parâmetros
-As variáveis declaradas no interior de uma função (inclusive a _main()_) possuem o escopo restrito àquela função, por isso são chamadas de **variáveis locais**. Os parâmetros de uma função são variáveis locais como quaisquer outras e possuem seu escopo delimitado por aquela função. Vejamos o clássico exemplo da função _swap()_, que se propõe a trocar o valor armazenado entre duas variáveis.
+As variáveis declaradas no interior de uma função (inclusive a _main()_) possuem o escopo¹ restrito àquela função, por isso são chamadas de **variáveis locais**. Os parâmetros de uma função são variáveis locais como quaisquer outras e possuem seu escopo delimitado por aquela função. Vejamos o clássico exemplo da função _swap()_, que se propõe a trocar o valor armazenado entre duas variáveis.
 Talvez a primeira abordagem de um iniciante seria escrever um código parecido com este:
+¹ O escopo de uma variável é o trecho de código em que ela existe na memória.
 
 ```C
 void swap(int a, int b) {
@@ -148,7 +149,7 @@ int main(void) {
 }
 ```
 
-O problema neste exemplo é que os parâmetros da função _swap()_ são variáveis locais! O que acontece é o seguinte, as variáveis 'num1' e 'num2' são enviadas como argumento para a função _swap()_, seus valores (3 e 5) são atribuídos aos parâmetros 'a' e 'b' (que lembre-se, são variáveis locais!!!) e posteriormente a função realiza a troca dos valores dos seus **parâmetros**. Quando a função encerra sua execução, as variáveis da main ('num1' e 'num2') mantêm seus valores e serviram apenas de insumo para a execução da função _swap()_!
+O problema neste exemplo é que os parâmetros da função _swap()_ são variáveis locais! O que acontece é o seguinte, as variáveis 'num1' e 'num2' são enviadas como argumento para a função _swap()_, seus valores (3 e 5) são atribuídos aos parâmetros 'a' e 'b' (que lembre-se, são variáveis locais!!!) e posteriormente a função realiza a troca dos valores dos seus **parâmetros**. Quando a função _swap()_ encerra sua execução, sua pilha de variáveis locais é desalocada da memória e o controle de execução é retornado à main (a main volta a ser a função a ser executada). No fim das contas, as variáveis da main ('num1' e 'num2') mantiveram seus valores e serviram apenas de insumo para a execução da função _swap()_!
 É possível contornar esta situação declarando ponteiros no lugar de inteiros na lista de parâmetros da _swap()_.
 
 ```C
