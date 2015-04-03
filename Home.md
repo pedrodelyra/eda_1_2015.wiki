@@ -128,5 +128,52 @@ int main(void) {
 ```
 obs: Em muitos códigos você pode encontrar o operador cast antes da função malloc. Esse cast não é necessário dependendo da implementação do seu compilador (se ele atribui um endereço genérico à qualquer ponteiro). Como utilizo o **gcc**, eu particularmente não uso e nem recomendo (já que os principais compiladores de C suportam essa atribuição).
 
+### Ponteiros como parâmetros
+As variáveis declaradas no interior de uma função (inclusive a _main()_) possuem o escopo restrito àquela função, por isso são chamadas de **variáveis locais**. Os parâmetros de uma função são variáveis locais como quaisquer outras e possuem seu escopo delimitado por aquela função. Vejamos o clássico exemplo da função _swap()_, que se propõe a trocar o valor armazenado entre duas variáveis.
+Talvez a primeira abordagem de um iniciante seria escrever um código parecido com este:
+
+```C
+void swap(int a, int b) {
+  int hold = a;
+  a = b; // o valor de 'b' é atribuído à 'a'
+  b = hold; // o valor original de 'a' é atribuído à 'b'
+}
+
+int main(void) {
+  int num1 = 3, num2 = 5;
+  swap(num1, num2);
+  num1; // => mantêm seu valor original: 3
+  num2; // => mantêm seu valor original: 5
+  return 0;
+}
+```
+
+O problema neste exemplo é que os parâmetros da função _swap()_ são variáveis locais! O que acontece é o seguinte, as variáveis 'num1' e 'num2' são enviadas como argumento para a função _swap()_, seus valores (3 e 5) são atribuídos aos parâmetros 'a' e 'b' (que lembre-se, são variáveis locais!!!) e posteriormente a função realiza a troca dos valores dos seus **parâmetros**. Quando a função encerra sua execução, as variáveis da main ('num1' e 'num2') mantêm seus valores e serviram apenas de insumo para a execução da função _swap()_!
+É possível contornar esta situação declarando ponteiros no lugar de inteiros na lista de parâmetros da _swap()_.
+
+```C
+void swap(int* a, int* b) {
+  int hold = *a;
+  *a = *b; // o valor de 'b' é atribuído à 'a'
+  *b = hold; // o valor original de 'a' é atribuído à 'b'
+}
+
+int main(void) {
+  int num1 = 3, num2 = 5;
+  swap(&num1, &num2); // enviando o endereço dos argumentos para a função
+  num1; // => possui o valor original de 'num2': 5
+  num2; // => possui o valor original de 'num1': 3
+  return 0;
+}
+```
+Por que este código resolve o problema? Os parâmetros da função _swap()_ ainda são **variáveis locais**, porém, ao receber o endereço dos argumentos, estes parâmetros passam a referenciar variáveis que sequer são locais à função _swap()_ e podem manipulá-las como quaisquer ponteiros o fariam. O uso de ponteiros como parâmetros nos permite vencer as restrições impostas pelos escopos das funções, ou seja, manipular variáveis que não pertencem ao escopo de uma determinada função. E é exatamente isso que ocorre quando alocamos memória dinamicamente. A função _malloc()_ aloca memória em uma região distinta da região destinada à alocação das funções ativas em um programa. E o uso de ponteiros nos permite manipular aquela memória. Isso torna os ponteiros ferramentas extremamente poderosas e ao mesmo tempo, os torna perigosos caso não sejam usados com o devido cuidado (a ponto de terem sido banidos de outras linguagens, mas isso é outra história...). No próximo tópico explicarei alguns mecanismos fornecidos pela linguagem C que podem amenizar os privilégios (quase infinitos) dos ponteiros.
+
+## Arrays e Structs
+A linguagem C fornece duas estruturas de dados prontas aos programados: os **arrays** e os **structs**. Falarei rapidamente sobre elas ao longo desta seção.
+
+### Arrays
+Os arrays são estruturas de dados homogêneas, desenhados para armazenar elementos do mesmo tipo de dado. Os elementos de um array são armazenados em um segmento contínuo na memória.
+
+
 
 
