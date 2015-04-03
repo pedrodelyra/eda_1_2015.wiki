@@ -169,6 +169,72 @@ int main(void) {
 ```
 Por que este código resolve o problema? Os parâmetros da função _swap()_ ainda são **variáveis locais**, porém, ao receber o endereço dos argumentos, estes parâmetros passam a referenciar variáveis que sequer são locais à função _swap()_ e podem manipulá-las como quaisquer ponteiros o fariam. O uso de ponteiros como parâmetros nos permite vencer as restrições impostas pelos escopos das funções, ou seja, manipular variáveis que não pertencem ao escopo de uma determinada função. E é exatamente isso que ocorre quando alocamos memória dinamicamente. A função _malloc()_ aloca memória em uma região distinta da região destinada à alocação das funções ativas em um programa. E o uso de ponteiros nos permite manipular aquela memória. Isso torna os ponteiros ferramentas extremamente poderosas e ao mesmo tempo, os torna perigosos caso não sejam usados com o devido cuidado (a ponto de terem sido banidos de outras linguagens, mas isso é outra história...). No próximo tópico explicarei alguns mecanismos fornecidos pela linguagem C que podem amenizar os privilégios (quase infinitos) dos ponteiros.
 
+### Ponteiros constantes
+A palavra chava **const** que a linguagem C oferece nos permite especificar que uma variável armazena um valor constante (uma **variável constante**?! Tá de zoas?), isto é, uma vez atribuído um valor à ela **durante sua declaração**, ela nunca mais possuirá outro valor além daquele ao longo de toda a execução do programa. Uma tentativa de alterar o valor de uma constante é um erro de compilação.
+Exemplo:
+```C
+const int x = 3; // a variável x armazenará o valor 3 durante toda a execução do programa
+
+const int y;
+y = 10; // erro de compilação, tentativa de alterar o valor de uma constante
+```
+
+Isto também pode ser aplicado à ponteiros:
+```C
+int * const ptr = malloc(sizeof(int)); 
+// a variável ptr é um ponteiro constante, isto é, referenciará o endereço
+de memória retornado por malloc() até o término do programa
+// ptr = &x => qualquer tentativa desta natureza gerará um erro de compilação
+```
+Também é possível especificar que um ponteiro referencie uma constante. Neste exemplo, o ponteiro pode referenciar quaisquer variáveis ao longo da execução do programa, porém nunca poderá alterar o valor da variável referenciada por ele (mesmo que esta não seja constante, como no exemplo):
+```C
+int x = 3;
+const int * ptr = &x;
+// ptr = &y => se y fosse um inteiro, isto seria inteiro
+// *ptr = 10 => qualquer tentativa desta natureza geraria um erro de compilação
+```
+
+Por fim, é possível que um ponteiro seja constante e referencie uma constante:
+```C
+int x = 3;
+const int * const ptr = &x;
+```
+No último exemplo, a variável ptr jamais referenciará outra variável e jamais alterará o valor de 'x'.
+
+Qual a vantagem de aplicar a palavra **const** à ponteiros? A vantagem é que este mecanismo nos permite amenizar funções de efeito-colateral (que altera as variáveis enviadas como argumento, como a função _swap()_). Ao aplicar a palavra **const** à ponteiros, nós restringimos seus privilégios:
+* int *x: pode referenciar qualquer variável ao longo da execução do programa e alterá-las conforme seu desejo.
+* const int *x: pode referenciar qualquer variável ao longo da execução do programa, porém é proibido de alterar seus valores.
+* int * const x: referencia **apenas** a variável cujo endereço foi atribuído durante sua inicialização e é permitido alterar seu valor.
+* const int * const x: referencia **apenas** a variável cujo endereço foi atribuído durante sua inicialização e **não** é permitido alterar seu valor.
+
+Uma das vantagens da utilização deste mecanismo é a garantia do **princípio do menor privilégio**. Qualquer recurso (seja função ou variável) ao longo de um programa deve possuir **apenas os privilégios necessários para que seu propósito seja cumprido**. Está é uma boa prática empregada à implementação de programas. Pense comigo, faria sentido alguém fazer algo do tipo:
+```C
+double pi = 3.14;
+```
+Com certeza não! A declaração de 'pi' define uma **variável**, seu valor pode ser modificado acidentalmente ao longo do programa e o depuramento deste código gerará uma imensa dor de cabeça, já que o programador considerará que 'pi' é uma constante e jamais duvidará disso. A palavra chave **const deve** ser aplicada em casos como este.
+```C
+const double pi = 3.14;
+```
+
+Vamos a outro exemplo, imagine que desejamos implementar uma função que se propõe a imprimir os elementos de um array:
+```C
+void display_array(int array[], int size) {
+  int i;
+  for(i = 0; i < size; i++) {
+    printf("%d\n", array[i]);
+  }
+}
+
+Entenda o propósito da função: exibir os elementos de um array. Agora reflita e questione, ao longo da execução desta função, para que seu objetivo seja atingido: 
+O tamanho do array deve ser alterado em algum momento?
+O parâmetro 'array[]' (que aliás, é convertido para um ponteiro pelo compilador), armazenará o endereço de outro array além do enviado como argumento?
+O parâmetro 'array[]' alterará o valor dos elementos do array enviado como argumento?
+
+A resposta para todas estas perguntas é **não**. Se esta função realiza **somente** a leitura de um array, qual o sentido de conceder aos seus parâmetros os privilégios de: alterar os elementos do array, referenciar outra variável ao longo de sua execução, permitir que o valor de uma constante (o tamanho do array, 'size') seja alterado? Aplique a palavra **const** com os devidos cuidados para garantir (em tempo de compilação) que as variáveis tenham o comportamento que você deseja e não possuam mais privilégios do que necessitam para cumprir seu propósito. Um parâmetro que realiza **apenas a leitura** do argumento deve ser mantido constante para garantir que seu valor não seja alterado e a leitura, por sua vez, seja comprometida.
+Entenda que mesmo que os argumentos enviados **não** sejam constantes, definir os parâmetros como constantes em determinados casos garante que sua função esteja agindo da maneira certa, tudo isso em tempo de compilação.
+Volto a frizar: o uso da palavra **const** não é necessário para que seu programa seja executado corretamente, porém, garante em tempo de execução que nenhuma discrepância esteja ocorrendo de acordo com o desenho e proposta do seu programa. (Você não deseja em nenhum momento que ocorra algo do tipo size = 132 ao longo da sua função de leitura do array).
+Os exemplos citados aqui são extremamente simples e portanto, talvez você não veja sentido no emprego da palavra **const**, porém, em programas grandes com funções mais complexas, seu uso é essencial e adquirir a prática de aplicá-la nos momentos certos é sempre bem vinda.
+
 ## Arrays e Structs
 A linguagem C fornece duas estruturas de dados prontas aos programados: os **arrays** e os **structs**. Falarei rapidamente sobre elas ao longo desta seção.
 
