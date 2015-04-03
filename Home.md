@@ -224,7 +224,7 @@ void display_array(int array[], int size) {
     printf("%d\n", array[i]);
   }
 }
-
+```
 Entenda o propósito da função: exibir os elementos de um array. Agora reflita e questione, ao longo da execução desta função, para que seu objetivo seja atingido: 
 O tamanho do array deve ser alterado em algum momento?
 O parâmetro 'array[]' (que aliás, é convertido para um ponteiro pelo compilador), armazenará o endereço de outro array além do enviado como argumento?
