@@ -230,13 +230,22 @@ void display_array(int array[], int size) {
 ```
 Entenda o propósito da função: exibir os elementos de um array. Agora reflita e questione, ao longo da execução desta função, para que seu objetivo seja atingido: 
 O tamanho do array deve ser alterado em algum momento?
-O parâmetro 'array[]' (que aliás, é convertido para um ponteiro pelo compilador), armazenará o endereço de outro array além do enviado como argumento?
+O parâmetro 'array[]' (que aliás, é convertido para int* array pelo compilador), armazenará o endereço de outro array além do enviado como argumento?
 O parâmetro 'array[]' alterará o valor dos elementos do array enviado como argumento?
 
 A resposta para todas estas perguntas é **não**. Se esta função realiza **somente** a leitura de um array, qual o sentido de conceder aos seus parâmetros os privilégios de: alterar os elementos do array, referenciar outra variável ao longo de sua execução, permitir que o valor de uma constante (o tamanho do array, 'size') seja alterado? Aplique a palavra **const** com os devidos cuidados para garantir (em tempo de compilação) que as variáveis tenham o comportamento que você deseja e não possuam mais privilégios do que necessitam para cumprir seu propósito. Um parâmetro que realiza **apenas a leitura** do argumento deve ser mantido constante para garantir que seu valor não seja alterado e a leitura, por sua vez, seja comprometida.
 Entenda que mesmo que os argumentos enviados **não** sejam constantes, definir os parâmetros como constantes em determinados casos garante que sua função esteja agindo da maneira certa, tudo isso em tempo de compilação.
 Volto a frisar: o uso da palavra **const** não é necessário para que seu programa seja executado corretamente, porém, garante em tempo de compilação que nenhuma discrepância esteja ocorrendo de acordo com o desenho e proposta do seu programa. (Você não deseja em nenhum momento que ocorra algo do tipo size = 132 ao longo da sua função de leitura do array).
 Os exemplos citados aqui são extremamente simples e portanto, talvez você não veja sentido no emprego da palavra **const**, porém, em programas grandes com funções mais complexas, seu uso é essencial e adquirir a prática de aplicá-la nos momentos certos é sempre bem vinda.
+
+```C
+void display_array(const int * const array, const int size) {
+  int i;
+  for(i = 0; i < size; i++) {
+    printf("%d\n", array[i]);
+  }
+}
+```
 
 ## Arrays e Structs
 A linguagem C fornece duas estruturas de dados prontas aos programados: os **arrays** e os **structs**. Falarei rapidamente sobre elas ao longo desta seção.
