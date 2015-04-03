@@ -205,10 +205,10 @@ const int * const ptr = &x;
 No último exemplo, a variável ptr jamais referenciará outra variável e jamais alterará o valor de 'x'.
 
 Qual a vantagem de aplicar a palavra **const** à ponteiros? A vantagem é que este mecanismo nos permite amenizar funções de efeito-colateral (que altera as variáveis enviadas como argumento, como a função _swap()_). Ao aplicar a palavra **const** à ponteiros, nós restringimos seus privilégios:
-* int *x: pode referenciar qualquer variável ao longo da execução do programa e alterá-las conforme seu desejo.
-* const int *x: pode referenciar qualquer variável ao longo da execução do programa, porém é proibido de alterar seus valores.
-* int * const x: referencia **apenas** a variável cujo endereço foi atribuído durante sua inicialização e é permitido alterar seu valor.
-* const int * const x: referencia **apenas** a variável cujo endereço foi atribuído durante sua inicialização e **não** é permitido alterar seu valor.
+*```C int *x```: pode referenciar qualquer variável ao longo da execução do programa e alterá-las conforme seu desejo.
+*```C const int *x```: pode referenciar qualquer variável ao longo da execução do programa, porém é proibido de alterar seus valores.
+*```C int * const x```: referencia **apenas** a variável cujo endereço foi atribuído durante sua inicialização e é permitido alterar seu valor.
+*```C const int * const x```: referencia **apenas** a variável cujo endereço foi atribuído durante sua inicialização e **não** é permitido alterar seu valor.
 
 Uma das vantagens da utilização deste mecanismo é a garantia do **princípio do menor privilégio**. Qualquer recurso (seja função ou variável) ao longo de um programa deve possuir **apenas os privilégios necessários para que seu propósito seja cumprido**. Está é uma boa prática empregada à implementação de programas. Pense comigo, faria sentido alguém fazer algo do tipo:
 ```C
