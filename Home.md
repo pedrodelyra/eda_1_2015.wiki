@@ -131,7 +131,8 @@ obs: Em muitos códigos você pode encontrar o operador cast antes da função m
 
 ### Ponteiros como parâmetros
 As variáveis declaradas no interior de uma função (inclusive a _main()_) possuem o escopo¹ restrito àquela função, por isso são chamadas de **variáveis locais**. Os parâmetros de uma função são variáveis locais como quaisquer outras e possuem seu escopo delimitado por aquela função. Vejamos o clássico exemplo da função _swap()_, que se propõe a trocar o valor armazenado entre duas variáveis.
-Talvez a primeira abordagem de um iniciante seria escrever um código parecido com este:\n
+Talvez a primeira abordagem de um iniciante seria escrever um código parecido com este:
+
 ¹ O escopo de uma variável é o trecho de código em que ela existe na memória.
 
 ```C
