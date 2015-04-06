@@ -12,7 +12,7 @@ Esta wiki tem como objetivo auxiliar qualquer pessoa que esteja estudando estrut
 
 ## 1. O que são estruturas de dados?
 
-Uma estrutura de dados é uma coleção de dados organizados de uma maneira específica, ela é utilizada para abstrair entidades do mundo real, principalmente entidades que possuem **coleções** de elementos, os quais relacionam-se entre si de alguma forma. As estruturas de dados são simples mecanismos criados e implementados por programadores para modelar a solução de um problema no programa.
+Uma estrutura de dados é uma coleção de dados organizados de uma maneira específica, ela é utilizada para abstrair entidades do mundo real, principalmente entidades que possuem um **conjunto de elementos**, os quais relacionam-se entre si de alguma forma. As estruturas de dados são simples mecanismos criados e implementados por programadores para modelar a solução de um problema no programa.
 A pergunta a se fazer é: "Como construir um recurso no código fonte que me permita representar uma coleção de objetos que possuem algo em comum?". Cito aqui alguns exemplos de entidades que poderiam ser representadas no código fonte através de uma estrutura particular e sugiro ao leitor que tente imaginar, com o conhecimento atual, como seria possível representar estas entidades no código fonte:
 
 * Uma lista de telefones
