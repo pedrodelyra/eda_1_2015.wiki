@@ -2,7 +2,7 @@
 Esta wiki tem como objetivo auxiliar qualquer pessoa que esteja estudando estrutura de dados. Escreverei os aspectos teóricos das estruturas e deixarei códigos (escritos em linguagem C) no repositório.
 
 ## Tópicos
-1. O que são estruturas de dados
+[## 1. O que são estruturas de dados?](## 1. O que são estruturas de dados?)
 2. Ponteiros
 3. Array e structs
 4. Listas Encadeadas
