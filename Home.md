@@ -240,6 +240,7 @@ Volto a frisar: o uso da palavra **const** não é necessário para que seu prog
 Os exemplos citados aqui são extremamente simples e portanto, talvez você não veja sentido no emprego da palavra **const**, porém, em programas grandes com funções mais complexas, seu uso é essencial e adquirir a prática de aplicá-la nos momentos certos é sempre bem vinda.
 
 ```C
+// Aplicação da palavra-chave const à variáveis read-only
 void display_array(const int * const array, const int size) {
   int i;
   for(i = 0; i < size; i++) {
@@ -252,7 +253,125 @@ void display_array(const int * const array, const int size) {
 A linguagem C fornece duas estruturas de dados prontas aos programados: os **arrays** e os **structs**. Falarei rapidamente sobre elas ao longo desta seção.
 
 ### Arrays
-Os arrays são estruturas de dados homogêneas, desenhados para armazenar elementos do mesmo tipo de dado. Os elementos de um array são armazenados em um segmento contínuo na memória.
+Os arrays são estruturas de dados homogêneas, desenhados para armazenar elementos que possuem o mesmo tipo de dado. Os elementos de um array são armazenados em um segmento contínuo na memória. Seus elementos são indexados e acessados através de seu índice, a sintaxe é simples:
+
+```C
+// Aloca um segmento contínuo de memória para alocar 50 variáveis do tipo int
+int array[50];
+```
+
+Um array pode ser inicializado durante sua declaração:
+
+```C
+int main(void) {
+  // declaração de um array estático de 5 elementos
+  int array[] = {13, 5, 7, 9, 3};
+  array[0]; // acessa o primeiro elemento do array => 13
+  array[1]; // acessa o segundo elemento do array => 5
+  array[2]; // acessa o terceito elemento do array => 7
+  // a expressão array[i] acessa o (i + 1)-ésimo elemento do array
+  return 0;
+}
+```
+
+O identificador de um array se refere ao endereço do seu primeiro elemento. É possível aplicar o operador de dereferência sobre arrays para acessar seus elementos:
+
+```C
+int main(void) {
+  // declaração de um array estático de 5 elementos
+  int array[] = {13, 5, 7, 9, 3};
+  *(array); // acessa o primeiro elemento do array => 13
+  *(array + 1); // acessa o segundo elemento do array => 5
+  *(array + 2); // acessa o terceito elemento do array => 7
+  // a expressão *(array + i) acessa o (i + 1)-ésimo elemento do array
+  return 0;
+}
+
+Ponteiros podem referenciar os elementos de um array e acessá-los utilizando ambas notações descritas até aqui:
+
+```C
+int main(void) {
+  int array[50];
+  int *ptr_array = array;
+  // *(ptr + i) ou ptr[i] fornece o (i + 1)-ésimo elemento do array
+  return 0;
+}
+```
+
+### Structs
+A outra estrutura de dados implementada pela linguagem C é a **struct**. Em C, um **struct** é uma estrutura que simula um **novo tipo de dado** e abstrai uma coleção de variáveis de **quaisquer tipos** em uma única entidade fechada. As variáveis contidas no interior do struct são chamadas de membros ou campos do struct e todas são acessadas por um único identificador. Structs são utilizados para representar entidades do mundo real. Antes da origem da orientação à objetos, os structs eram o principal mecanismo para a modelagem de sistemas de software. A sintaxe para definir um struct é muito simples:
+
+```C
+struct new_struct {
+  int first_field;
+  float second_field;
+  char third_field;
+  .
+  .
+  .
+};
+```
+
+O struct permite construir uma ligação lógica entre variáveis relacionadas e é uma ótima ferramenta para construir modelos que representem o mundo real no interior de um programa. Um exemplo prático disto é o de um estudante. Antes de conhecer o struct, um programador provavelmente implementaria um conjunto de variáveis soltas que representaria um estudante (seu nome, sua matrícula, sua idade, etc...). Estas variáveis seriam operadas separadamente e estariam interligadas apenas na cabeça do desenvolvedor. O uso de structs permite o projeto de programas sem se pensar no nome do estudante, na matrícula do estudante, na idade do estudante... Mas no **tipo** estudante. Esta abstração de informações fornece uma melhor compreensão do problema e maior facilidade na escrita de programas (nos permite pensar de forma humana e nos distanciar da máquina), no entanto, aumenta a complexidade dos programas. Veja os seguintes exemplos, a implementação de um estudante sem e como struct, respectivamente:
+
+Sem struct:
+```C
+int main(void) {
+  const char* student_name;
+  const char* registration;
+  int age;
+  .
+  .
+  .
+  // código que opera sobre as variáveis que representam um estudante
+  return 0;
+}
+```
+```C
+// definição do struct
+struct Student {
+  const char* student_name;
+  const char* registration;
+  int age;
+};
+
+int main(void) {
+  struct Student new_student;
+  .
+  .
+  .
+  // operações realizadas sobre a variável new_student do tipo Student
+  return 0;
+}
+
+Percebe a diferença entre os códigos? Os structs nos permitem a escrita de programas compreensíveis e de acordo com a forma que enxergamos o mundo. O conceito de structs está intimamente relacionado à Tipos Abstratos de Dados¹ e seu uso fundamentou a criação da orientação à objetos (mas essa discussão fica pra outra wiki).
+
+¹ Um Tipo Abstrato de Dado é um modelo matemático que define um conjunto de dados que contempla o tipo de dado em questão e o conjunto de operações que podem ser realizadas sobre esses dados. É um dos objetos de estudo da ciência da computação.
+
+Os campos de um struct podem ser acessados através da seguinte sintaxe (ainda usando o tipo Student):
+```C
+  new_student.age; // acessa o campo age da variável new_student
+```
+
+#### Ponteiros para Structs
+Ponteiros podem referenciar structs. A sintaxe da declaração de um ponteiro para uma struct específica é exatamente igual à de uma declaração ordinária.
+
+```C
+  struct Student* ptr_student;
+  ptr_student = &new_student;
+  ptr_student; // endereço de memória da struct new_student
+  (*ptr_student).age; /* aplicação do operador de dereferência 
+sobre o ponteiro fornece o struct que ele aponta /*
+```
+
+A linguagem C fornece um operador para facilitar o acesso aos campos de um struct referenciados por um ponteiro.
+
+```C
+  (*ptr_student).age; // acessa o campo age do struct referenciado
+  ptr->age; // semanticamente equivalente à expressão anterior
+```
+
+## 3. Listas Encadeadas
 
 
 
