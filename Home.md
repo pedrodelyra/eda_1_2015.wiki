@@ -311,6 +311,90 @@ void* generic_ptr = int_ptr;
 resultará em um erro de compilação! O compilador não pode determinar a quantidade de bytes que deve ser lida já que o ponteiro genérico pode referenciar qualquer tipo de dado! O mesmo vale para aritmética de ponteiros, não faz sentido somar _n_ bytes à um ponteiro genérico já que o compilador se baseia no tipo de dado referenciado pelo ponteiro para calcular o deslocamento na memória. Quaisquer operações ordinárias que forem realizadas sobre ponteiros genéricos devem ser acompanhadas do operador cast. Ponteiros genéricos são utilizados intensamente nas bibliotecas que constituem a interface fornecida pelo linux.
 
 ### Ponteiros para função
+Quando um programa é aberto, o sistema operacional o carrega na memória e inicia um processo referente ao programa em execução. Este processo é a região de memória que contêm todas as informações associadas ao programa que foi aberto, é nesta região que todas as variáveis do programa são alocadas, suas instruções são armazenadas, seu identificador, etc. Repare que eu comentei que suas **instruções são armazenadas** nessa região, esta informação será valiosa nesta seção. Um processo Unix é divido basicamente em quatro segmentos de memória, sendo que os explicarei rapidamente:
+
+* Stack: esta região é responsável por armazenar informações referentes à todas as rotinas (funções ou métodos) ativas do processo, ou seja, as rotinas que ainda não concluíram sua execução. Dentre as informações armazenadas na stack, estão: variáveis locais da função, delimitadores de escopo (delimitam a região alocada para aquela rotina específica), endereço de retorno (define o ponto do programa para qual a função deve retornar o controle). Ela é uma estrutura que segue o princípio _last in first out_, a primeira rotina do programa a ser alocada na stack é a função _main()_, quaisquer funções chamadas posteriormente serão alocadas acima dela. Quando a main chama outra função, sua execução é suspensa para dar a vez a função chamada, cada uma destas funções possui seu próprio escopo e suas próprias variáveis locais. O endereço de retorno armazenado na pilha garante que o programa retome a execução no ponto em que a main foi suspensa após o término da função chamada. Este mecanismo é executado ao longo de todo o programa, até que a _main()_ por sua vez encerre sua execução.
+
+* Heap: esta região é destina à alocações dinâmicas de memória e são visíveis à todas as rotinas de um programa. Quaisquer segmentos de memória alocados nesta região devem ser referenciados por ponteiros, já que não é possível declarar uma variável explícitamente nela. A função _malloc()_ aloca um segmento de memória nesta região e retorna seu endereço.
+
+* Área de texto: esta região é o objeto de estudo desta seção. Ela é responsável por armazenar todas as instruções das rotinas que formam o programa. O processador busca as instruções que devem ser executadas sequencialmente nesta região.
+
+* Área de constantes: esta região é destinada à alocação de variáveis globais e algumas informações utilizadas internamente durante a execução do programa.
+
+Portanto, das quatro regiões de memória de um processo (que é um programa em execução), sabemos que três destas possuem endereços que podem ser referenciados por ponteiros, certo? Veja os exemplos:
+
+Um ponteiro referencia uma variável armazenada na **área de constantes**
+```C
+int global_variable = 5;
+
+int main(void) {
+  int *ptr = &global_variable;
+  return 0;
+}
+``` 
+
+Um ponteiro referencia uma variável local (da função main) armazenada na **stack**
+```C
+int main(void) {
+  int local_variable = 5;
+  int *ptr = &local_variable;
+  return 0;
+}
+
+Um ponteiro referencia um segmento de memória alocado dinâmicamente na **heap**
+```C
+int main(void) {
+  int *ptr = malloc(sizeof(int));
+  return 0;
+}
+
+Agora reflita: se é possível referenciar três das quatro regiões, não seria possível referenciar a quarta, a área de texto do processo? Como foi explicado, a área de texto é responsável por armazenar o conjunto de instruções referentes à cada rotina do programa. Ou seja, ao permitir que essa região de memória seja referenciada, nós permitimos que algum tipo de variável referencie as **rotinas** do programa. Seria isso possível?
+A resposta é: **sim**. É possível declarar ponteiros que referenciem as funções armazenadas na área de texto. O que de fato ocorre é que qualquer função é compilada para um conjunto de instruções de baixo nível, e ao ser carregada na memória (na área de texto), ela é associada à um endereço de memória, como qualquer variável está (lembre-se do primeiro tópico desta wiki, qualquer segmento de memória está associado à um endereço, tamanho e conteúdo). No nível de código fonte, é possível se referir à este endereço através do identificador da função (não confunda com a chamada à função). Exemplo:
+
+```C
+int extremely_useful_function(int param) {
+  return param;
+}
+
+int main(void) {
+  extremely_useful_function; /* => esta expressão se refere ao endereço 
+de memória na área de texto em que esta função será armazenada */
+  return 0;
+}
+```
+
+O C permite que funções sejam referenciadas por **ponteiros para função**. Como você deve ter imaginado, um ponteiro que referencia uma função pode chamá-la indiretamente.
+
+```C
+int another_useful_function(int condition) {
+  if(condition)
+    return 1;
+  else
+    return 0;
+}
+
+int main(void) {
+  int (*ptr_to_function)(int); /* declaração de um ponteiro para 
+uma função que possui um parâmetro e retorno do tipo int */
+  ptr_to_function = another_useful_function;
+  // => atribui o endereço da função ao ponteiro
+  
+  ptr_to_function; // => endereço na área de texto da função referenciada
+  (*ptr_to_function)(1); // => chamada à função referenciada
+  return 0;
+}
+```
+
+Cá entre nós, a linguagem C é **perfeita**. Eis alguns exemplos encontrados comumente em programas mais sofisticados escritos em C:
+
+```C
+void* (*thread_function)(void *); /* ponteiro para uma função que possui um
+parâmetro e retorno do tipo ponteiro genérico */
+
+void (*ptr_function_array[10])(int, float); /* array de 10 ponteiros para funções
+que possuam dois parâmetros do tipo int e float, respectivamente, e não possuam retorno */
+
+```
 
 ## Arrays e Structs
 A linguagem C fornece duas estruturas de dados prontas aos programados: os **arrays** e os **structs**. Falarei rapidamente sobre elas ao longo desta seção.
