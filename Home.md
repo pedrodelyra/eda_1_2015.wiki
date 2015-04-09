@@ -186,8 +186,8 @@ y = 10;
 Isto também pode ser aplicado à ponteiros:
 ```C
 int * const ptr = malloc(sizeof(int)); 
-// a variável ptr é um ponteiro constante, isto é, referenciará o endereço
-de memória retornado por malloc() até o término do programa
+/* a variável ptr é um ponteiro constante, isto é, referenciará o endereço
+de memória retornado por malloc() até o término do programa */
 // ptr = &x => qualquer tentativa desta natureza gerará um erro de compilação
 ```
 Também é possível especificar que um ponteiro referencie uma constante. Neste exemplo, o ponteiro pode referenciar quaisquer variáveis ao longo da execução do programa, porém nunca poderá alterar o valor da variável referenciada por ele (mesmo que esta não seja constante, como no exemplo):
@@ -195,7 +195,8 @@ Também é possível especificar que um ponteiro referencie uma constante. Neste
 int x = 3;
 const int * ptr = &x;
 // ptr = &y => se y fosse um inteiro, isto seria inteiro
-// *ptr = 10 => qualquer tentativa desta natureza geraria um erro de compilação
+/* *ptr = 10 => qualquer tentativa desta natureza geraria 
+um erro de compilação */
 ```
 
 Por fim, é possível que um ponteiro seja constante e referencie uma constante:
@@ -203,7 +204,7 @@ Por fim, é possível que um ponteiro seja constante e referencie uma constante:
 int x = 3;
 const int * const ptr = &x;
 ```
-No último exemplo, a variável ptr jamais referenciará outra variável e jamais alterará o valor de 'x'.
+No último exemplo, a variável 'ptr' jamais referenciará outra variável e jamais alterará o valor de 'x'.
 
 Qual a vantagem de aplicar a palavra **const** à ponteiros? A vantagem é que este mecanismo nos permite amenizar funções de efeito-colateral (que altera as variáveis enviadas como argumento, como a função _swap()_). Ao aplicar a palavra **const** à ponteiros, nós restringimos seus privilégios:
 * __int *x__: pode referenciar qualquer variável ao longo da execução do programa e alterá-las conforme seu desejo.
