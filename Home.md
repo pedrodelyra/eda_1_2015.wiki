@@ -388,11 +388,13 @@ uma função que possui um parâmetro e retorno do tipo int */
 Cá entre nós, a linguagem C é **perfeita**. Eis alguns exemplos encontrados comumente em programas mais sofisticados escritos em C:
 
 ```C
-void* (*thread_function)(void *); /* ponteiro para uma função que possui um
+void* (*thread_function)(void *);
+/* ponteiro para uma função que possui um
 parâmetro e retorno do tipo ponteiro genérico */
 
-void (*ptr_function_array[10])(int, float); /* array de 10 ponteiros para funções
-que possuam dois parâmetros do tipo int e float, respectivamente, e não possuam retorno */
+void (*ptr_function_array[10])(int, float); 
+/* array de 10 ponteiros para funções que possuam dois parâmetros
+ do tipo int e float, respectivamente, e não possuam retorno */
 
 ```
 
