@@ -254,29 +254,50 @@ A linguagem C admite ponteiros genéricos. Um ponteiro genérico é um ponteiro 
 
 ¹ O operador cast especifica ao compilador como um segmento de bytes deve ser interpretado (o tipo de dado associado àquele segmento de memória, mesmo que o tipo de dado em questão não seja de fato o mesmo da variável associada àquela região).
 ```C
+#include <stdio.h>
+
 int main(void) {
   int x = 3;
   float y = 2.5f;
   int *int_ptr = &x;
   float *float_ptr = &y;
+	
+  printf("x's adress = %p | x's value = %d\n", int_ptr, x);
+  printf("y's adress = %p | y's value = %f\n\n", float_ptr, y);
 
   void* generic_ptr; // válido
   generic_ptr = int_ptr; 
-/* válido => recebe o valor armazenado por int_ptr e 
+  /* válido => recebe o valor armazenado por int_ptr e 
 passa a referenciar a variável x (atua como um ponteiro para inteiro) */
 
-  (int *) *generic_ptr; // dereferência correta => retorna o valor de x
+  *(int *) generic_ptr; // dereferência correta (operador cast aplicado 
+corretamente) => retorna o valor de x
+	
+  printf("generic_ptr = %p\n", (int *) generic_ptr);
+  printf("generic_ptr dereferenced = %d\n", *(int *) generic_ptr);
 
   generic_ptr = float_ptr;
   /* válido => recebe o valor armazenado por float_ptr e 
 passa a referenciar a variável y (atua como um ponteiro para float) */
 
-  (float *) *generic_ptr; // dereferência correta => retorna o valor de y
+  *(float *) generic_ptr; // dereferência correta (operador cast aplicado
+corretamente) => retorna o valor de y
+
+  printf("generic_ptr = %p\n", (float *) generic_ptr);
+  printf("generic_ptr dereferenced = %f\n", *(float *) generic_ptr);
 
   generic_ptr = &int_ptr; 
   /* recebe o endereço do ponteiro int_ptr e passa a referenciá-lo
  (atua como um ponteiro para ponteiro para inteiros */
-  (int **) *generic_ptr; // dereferência correta => retorna o endereço de x;
+
+  *(int **) generic_ptr; // dereferência correta (operador cast aplicado
+corretamente) => retorna o endereço de x;
+	
+  printf("generic_ptr = %p\n", (int **) generic_ptr); // endereço de int_ptr
+  printf("generic_ptr dereferenced = %p\n", *(int **) generic_ptr); // endereço de x
+  printf("pointer referenced by generic_ptr dereferenced = %d\n", **(int **) generic_ptr); // valor de x
+	
+  return 0;
 }
 ```
 
@@ -286,7 +307,7 @@ int *int_ptr = &x;
 void* generic_ptr = int_ptr;
 *generic_ptr; // Erro de compilação
 ```
-resultará em um erro de compilação! O compilador não pode determinar a quantidade de bytes que deve ser lida já que o ponteiro genérico pode referenciar qualquer tipo de dado!
+resultará em um erro de compilação! O compilador não pode determinar a quantidade de bytes que deve ser lida já que o ponteiro genérico pode referenciar qualquer tipo de dado! O mesmo vale para aritmética de ponteiros, não faz sentido somar _n_ bytes à um ponteiro genérico já que o compilador se baseia no tipo de dado referenciado pelo ponteiro para calcular o deslocamento na memória. Quaisquer operações ordinárias que forem realizadas sobre ponteiros genéricos devem ser acompanhadas do operador cast. Ponteiros genéricos são utilizados intensamente nas bibliotecas que constituem a interface fornecida pelo linux.
 
 ### Ponteiros para função
 
