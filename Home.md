@@ -340,14 +340,14 @@ int main(void) {
   int *ptr = &local_variable;
   return 0;
 }
-
+```
 Um ponteiro referencia um segmento de memória alocado dinâmicamente na **heap**
 ```C
 int main(void) {
   int *ptr = malloc(sizeof(int));
   return 0;
 }
-
+```
 Agora reflita: se é possível referenciar três das quatro regiões, não seria possível referenciar a quarta, a área de texto do processo? Como foi explicado, a área de texto é responsável por armazenar o conjunto de instruções referentes à cada rotina do programa. Ou seja, ao permitir que essa região de memória seja referenciada, nós permitimos que algum tipo de variável referencie as **rotinas** do programa. Seria isso possível?
 A resposta é: **sim**. É possível declarar ponteiros que referenciem as funções armazenadas na área de texto. O que de fato ocorre é que qualquer função é compilada para um conjunto de instruções de baixo nível, e ao ser carregada na memória (na área de texto), ela é associada à um endereço de memória, como qualquer variável está (lembre-se do primeiro tópico desta wiki, qualquer segmento de memória está associado à um endereço, tamanho e conteúdo). No nível de código fonte, é possível se referir à este endereço através do identificador da função (não confunda com a chamada à função). Exemplo:
 
