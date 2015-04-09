@@ -249,6 +249,47 @@ void display_array(const int * const array, const int size) {
 }
 ```
 
+### Ponteiros Genéricos
+A linguagem C admite ponteiros genéricos. Um ponteiro genérico é um ponteiro do tipo __void *__, uma variável deste tipo pode receber **qualquer** tipo de ponteiro e pode ser atribuída à **qualquer** ponteiro. Um ponteiro genérico é quase um coringa e arrisco dizer que é um dos recursos mais poderosos da linguagem C. Os ponteiros genéricos possuem uma restrição: o operador de dereferência **não** pode ser aplicado à eles. Por que? Simples, ao dereferenciar um ponteiro, o compilador necessita saber o tipo de dado o qual o ponteiro referencia, para saber a quantidade de bytes na memória que serão acessados (diferentes tipos de dado ocupam diferentes espaços na memória). Como um ponteiro genérico pode referenciar **qualquer** tipo de dado, o compilador não pode saber quantos bytes serão acessados. Para que isso seja possível, é **obrigatório** a aplicação do operador cast¹ adequado ao ponteiro genérico, para que a variável referenciada possa ser acessada indiretamente através do ponteiro.
+
+¹ O operador cast especifica ao compilador como um segmento de bytes deve ser interpretado (o tipo de dado associado àquele segmento de memória, mesmo que o tipo de dado em questão não seja de fato o mesmo da variável associada àquela região).
+```C
+int main(void) {
+  int x = 3;
+  float y = 2.5f;
+  int *int_ptr = &x;
+  float *float_ptr = &y;
+
+  void* generic_ptr; // válido
+  generic_ptr = int_ptr; 
+/* válido => recebe o valor armazenado por int_ptr e 
+passa a referenciar a variável x (atua como um ponteiro para inteiro) */
+
+  (int *) *generic_ptr; // dereferência correta => retorna o valor de x
+
+  generic_ptr = float_ptr;
+  /* válido => recebe o valor armazenado por float_ptr e 
+passa a referenciar a variável y (atua como um ponteiro para float) */
+
+  (float *) *generic_ptr; // dereferência correta => retorna o valor de y
+
+  generic_ptr = &int_ptr; 
+  /* recebe o endereço do ponteiro int_ptr e passa a referenciá-lo
+ (atua como um ponteiro para ponteiro para inteiros */
+  (int **) *generic_ptr; // dereferência correta => retorna o endereço de x;
+}
+```
+
+Lembre-se, o operador cast é **obrigatório** caso o ponteiro genérico seja dereferenciado, uma instrução desta natureza
+```C
+int *int_ptr = &x;
+void* generic_ptr = int_ptr;
+*generic_ptr; // Erro de compilação
+```
+resultará em um erro de compilação! O compilador não pode determinar a quantidade de bytes que deve ser lida já que o ponteiro genérico pode referenciar qualquer tipo de dado!
+
+### Ponteiros para função
+
 ## Arrays e Structs
 A linguagem C fornece duas estruturas de dados prontas aos programados: os **arrays** e os **structs**. Falarei rapidamente sobre elas ao longo desta seção.
 
