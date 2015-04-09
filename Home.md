@@ -385,7 +385,7 @@ uma função que possui um parâmetro e retorno do tipo int */
 }
 ```
 
-Cá entre nós, a linguagem C é **perfeita**. Eis alguns exemplos encontrados comumente em programas mais sofisticados escritos em C:
+Cá entre nós, a linguagem C fornece um poder de manipulação sobre a máquina ao programador incomparável em relação à outras linguagens de alto nível. Eis alguns exemplos encontrados comumente em programas mais sofisticados escritos em C:
 
 ```C
 void* (*thread_function)(void *);
@@ -446,6 +446,16 @@ int main(void) {
   return 0;
 }
 ```
+
+Repare bem no que vou dizer agora: um array **NÃO** é um ponteiro. Não confunda suas similaridades, eles são tipos de dados diferentes. Eles apresentam diversas simetrias no acesso à elementos de memória, porém são entidades diferentes. Lembre-se disso. 
+
+O endereço de um array, por padrão, é o mesmo endereço do seu primeiro elemento, portanto o seguinte trecho de código
+```C
+int array[] = {1, 2, 3};
+if(array == &array)
+  printf("True");
+```
+exibiria a mensagem "True" no terminal. Ambos retornam exatamente o mesmo valor, porém, possuem **significados** diferentes. O identificador do array se refere ao endereço do seu primeiro elemento, no caso, um inteiro. O endereço do array se refere ao endereço do **array**, que por padrão é o mesmo endereço do seu primeiro elemento. A diferença é sutil, porém a nível semântico ela existe e caso seja ignorada erros de lógica podem ser produzidos.
 
 ### Structs
 A outra estrutura de dados implementada pela linguagem C é a **struct**. Em C, um **struct** é uma estrutura que simula um **novo tipo de dado** e abstrai uma coleção de variáveis de **quaisquer tipos** em uma única entidade fechada. As variáveis contidas no interior do struct são chamadas de membros ou campos do struct e todas são acessadas por um único identificador. Structs são utilizados para representar entidades do mundo real. Antes da origem da orientação à objetos, os structs eram o principal mecanismo para a modelagem de sistemas de software. A sintaxe para definir um struct é muito simples:
