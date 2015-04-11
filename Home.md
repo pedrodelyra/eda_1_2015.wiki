@@ -396,6 +396,7 @@ void (*ptr_function_array[10])(int, float);
 /* array de 10 ponteiros para funções que possuam dois parâmetros
  do tipo int e float, respectivamente, e não possuam retorno */
 
+void (*signal(int sig, void (*func)(int)))(int);
 ```
 
 ## Arrays e Structs
