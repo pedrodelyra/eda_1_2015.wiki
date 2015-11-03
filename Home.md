@@ -19,7 +19,7 @@ A pergunta a se fazer é: "Como construir um recurso no código fonte que me per
 * Uma rede social
 * Um sistema de posicionamento global (nome estranho?)
 * Uma máquina de estados finitos
-* Um sistema de diretórios
+* Um sistema de arquivos
 * Um buffer de mensagens
 
 Neste documento, pretendo demonstrar como realizar a criação, a inserção e remoção de elementos e a leitura de estruturas de dados.
