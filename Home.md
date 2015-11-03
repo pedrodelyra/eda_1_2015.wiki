@@ -18,7 +18,7 @@ A pergunta a se fazer é: "Como construir um recurso no código fonte que me per
 * Uma lista de telefones
 * Uma rede social
 * Um sistema de posicionamento global (nome estranho?)
-* Uma máquina de estados finita
+* Uma máquina de estados finitos
 * Um sistema de diretórios
 * Um buffer de mensagens
 
